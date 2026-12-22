@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Portal Unduh Hasil ABM 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #111827;
+      --accent-hover: #1f2937;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      width: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding:
+        max(18px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      min-width: 0;
+      margin: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: clamp(14px, 3vw, 16px);
+      padding: clamp(22px, 5vw, 32px) clamp(18px, 5vw, 28px) clamp(18px, 4vw, 24px);
+      box-shadow:
+        0 1px 2px rgba(17, 24, 39, 0.03),
+        0 10px 28px -12px rgba(17, 24, 39, 0.08);
+      animation: fadeUp 0.36s var(--ease-out) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    svg {
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-xs { width: 14px; height: 14px; }
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-md { width: 18px; height: 18px; }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: clamp(18px, 4vw, 24px);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .brand-school { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-primary); }
+    .brand-program { font-size: 11.5px; color: var(--text-muted); }
+
+    .admin-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .admin-nav-link:hover {
+      color: var(--text-primary);
+      background: #f9fafb;
+      border-color: var(--border);
+    }
+
+    .view { display: none; }
+    .view.is-active { display: block; animation: viewEnter 0.3s var(--ease-out) both; }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(19px, 4.8vw, 21px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    label { font-size: 12.5px; font-weight: 500; color: var(--text-primary); }
+
+    .digit-counter {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .digit-counter.is-complete { color: var(--success); }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .input-wrap:focus-within .input-icon { color: var(--text-primary); }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 40px 12px 38px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      outline: none;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #9ca3af;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.07);
+    }
+
+    input[type="text"]:disabled {
+      background: #f9fafb;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .ready-icon {
+      position: absolute;
+      right: 12px;
+      color: var(--success);
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.28s var(--ease-out);
+    }
+
+    .ready-icon.is-visible { opacity: 1; transform: scale(1); }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--text-primary);
+      transition: width 0.24s var(--ease-out), background-color 0.24s ease;
+    }
+
+    .progress-fill.is-complete { background: var(--success); }
+
+    .hint {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.16s var(--ease-out),
+        opacity 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); color: #ffffff; border: 1px solid var(--accent); }
+    .btn-primary.is-downloaded { background: var(--success); border-color: var(--success); }
+    .btn-outline { background: #ffffff; color: var(--text-primary); border: 1px solid var(--border); margin-top: 10px; }
+
+    .icon-search, .icon-dl, .icon-back { transition: transform 0.22s var(--ease-out); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .btn-primary.is-downloaded:hover:not(:disabled) { background: #047857; border-color: #047857; }
+      .btn-outline:hover:not(:disabled) { background: #f9fafb; border-color: var(--border-strong); }
+      .btn:hover:not(:disabled) .icon-search { transform: scale(1.08); }
+      .btn:hover:not(:disabled) .icon-dl { transform: translateY(2px); }
+      .btn:hover:not(:disabled) .icon-back { transform: translateX(-2px); }
+    }
+
+    .spinner-svg { width: 16px; height: 16px; display: none; animation: spin 0.75s linear infinite; }
+    .spinner-track { stroke: rgba(255, 255, 255, 0.28); }
+    .spinner-head { stroke: #ffffff; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .is-loading .btn-icon-idle { display: none; }
+    .is-loading .spinner-svg { display: block; }
+
+    .dl-icon-done { display: none; }
+    .btn-primary.is-downloaded:not(.is-loading) .dl-icon-default { display: none; }
+    .btn-primary.is-downloaded:not(.is-loading) .dl-icon-done { display: block; }
+
+    .check-path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+    .btn-primary.is-downloaded .dl-icon-done .check-path,
+    .status-banner.is-visible .check-path { animation: drawCheck 0.4s var(--ease-out) 0.05s forwards; }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      overflow-wrap: anywhere;
+    }
+
+    .alert.is-visible { display: flex; animation: shakeX 0.36s var(--ease-out); }
+    .alert svg { margin-top: 2px; }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .found-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      margin-bottom: 14px;
+    }
+
+    .result-heading {
+      font-size: clamp(17px, 4.5vw, 19px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .result-sub { font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-bottom: 18px; }
+
+    .meta-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .meta-row:last-child { border-bottom: none; }
+    #resultView.is-active .meta-row { animation: rowReveal 0.28s var(--ease-out) forwards; }
+    #resultView.is-active .meta-row:nth-child(1) { animation-delay: 0.04s; }
+    #resultView.is-active .meta-row:nth-child(2) { animation-delay: 0.09s; }
+    #resultView.is-active .meta-row:nth-child(3) { animation-delay: 0.14s; }
+
+    @keyframes rowReveal { to { opacity: 1; transform: translateY(0); } }
+
+    .meta-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meta-val {
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .status-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-banner.is-visible { display: flex; animation: fadeUp 0.25s var(--ease-out) both; }
+    .status-banner svg { margin-top: 2px; }
+    .status-copy { display: flex; flex-direction: column; gap: 2px; }
+    .status-title { font-weight: 600; }
+    .status-tip { font-size: 11.5px; color: #047857; }
+
+    .footer-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: clamp(18px, 4vw, 24px);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .footer-note svg { margin-top: 2px; }
+
+    @media (max-width: 480px) {
+      .meta-row { flex-direction: column; gap: 4px; }
+      .meta-val { text-align: left; }
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+      input[type="text"] { letter-spacing: 0.05em; padding-left: 34px; padding-right: 34px; }
+      .input-icon { left: 11px; }
+      .ready-icon { right: 10px; }
+      .label-row { flex-wrap: wrap; }
+      .admin-nav-link span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="brand-bar">
+      <div class="brand-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon-md" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-school" id="schoolName">SMAN 15 BANDUNG</span>
+          <span class="brand-program" id="programName">Asesmen Bakat Murid 2026</span>
+        </div>
+      </div>
+
+      <a href="./admin.html" class="admin-nav-link" title="Buka Admin Dashboard">
+        <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Admin</span>
+      </a>
+    </header>
+
+    <!-- TAMPILAN 1: FORM PENCARIAN NISN -->
+    <section id="searchView" class="view is-active">
+      <h1>Unduh Laporan Hasil ABM</h1>
+      <p class="subtitle">
+        Masukkan 10 digit NISN Anda untuk mencari laporan hasil asesmen.
+      </p>
+
+      <form id="nisnForm" autocomplete="off" novalidate>
+        <div class="label-row">
+          <label for="nisnInput">Nomor Induk Siswa Nasional (NISN)</label>
+          <span class="digit-counter" id="digitCounter">0/10</span>
+        </div>
+
+        <div class="input-wrap">
+          <svg class="input-icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="9" x2="20" y2="9"></line>
+            <line x1="4" y1="15" x2="20" y2="15"></line>
+            <line x1="10" y1="3" x2="8" y2="21"></line>
+            <line x1="16" y1="3" x2="14" y2="21"></line>
+          </svg>
+
+          <input
+            type="text"
+            id="nisnInput"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            enterkeyhint="search"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Contoh: 0091234567"
+            required
+          />
+
+          <svg class="ready-icon icon-sm" id="readyIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p class="hint">Pastikan angka 0 di depan NISN tetap ditulis lengkap.</p>
+
+        <button type="submit" id="searchBtn" class="btn btn-primary">
+          <svg class="spinner-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="spinner-track" cx="12" cy="12" r="9"></circle>
+            <path class="spinner-head" d="M12 3a9 9 0 0 1 9 9"></path>
+          </svg>
+          <svg class="btn-icon-idle icon-sm icon-search" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span id="searchBtnText">Cari Data NISN</span>
+        </button>
+      </form>
+
+      <div id="searchErrorBox" class="alert" role="alert" aria-live="assertive">
+        <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="12.5"></line>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span id="searchErrorText"></span>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 2: HASIL PENCARIAN & TOMBOL UNDUH -->
+    <section id="resultView" class="view" aria-live="polite">
+      <div class="found-pill">
+        <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Data ditemukan</span>
+      </div>
+
+      <h2 class="result-heading" id="resName"></h2>
+      <p class="result-sub">Periksa kesesuaian data sebelum mengunduh laporan PDF.</p>
+
+      <div class="meta-list">
+        <div class="meta-row">
+          <span class="meta-key">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" y1="9" x2="20" y2="9"></line>
+              <line x1="4" y1="15" x2="20" y2="15"></line>
+              <line x1="10" y1="3" x2="8" y2="21"></line>
+              <line x1="16" y1="3" x2="14" y2="21"></line>
+            </svg>
+            NISN
+          </span>
+          <span class="meta-val" id="resNisn"></span>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-key">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            Kelas
+          </span>
+          <span class="meta-val" id="resClass"></span>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-key">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            Berkas
+          </span>
+          <span class="meta-val" id="resFileMeta"></span>
+        </div>
+      </div>
+
+      <button type="button" id="downloadBtn" class="btn btn-primary">
+        <svg class="spinner-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="spinner-track" cx="12" cy="12" r="9"></circle>
+          <path class="spinner-head" d="M12 3a9 9 0 0 1 9 9"></path>
+        </svg>
+        <svg class="btn-icon-idle icon-sm icon-dl dl-icon-default" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <svg class="btn-icon-idle icon-sm dl-icon-done" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="check-path" d="M20 6L9 17l-5-5"></path>
+        </svg>
+        <span id="downloadBtnText">Unduh PDF</span>
+      </button>
+
+      <button type="button" id="resetBtn" class="btn btn-outline">
+        <svg class="icon-sm icon-back" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Cari NISN Lain</span>
+      </button>
+
+      <div id="downloadStatus" class="status-banner">
+        <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path class="check-path" d="M8.5 12.5l2.3 2.3 4.7-4.8"></path>
+        </svg>
+        <div class="status-copy">
+          <span class="status-title">Unduhan PDF dimulai.</span>
+          <span class="status-tip">Jika tidak tersimpan otomatis di browser aplikasi, buka tautan ini di Chrome atau Safari.</span>
+        </div>
+      </div>
+
+      <div id="downloadErrorBox" class="alert" role="alert" aria-live="assertive">
+        <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="12.5"></line>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span id="downloadErrorText"></span>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="12" y1="11" x2="12" y2="16"></line>
+        <circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"></circle>
+      </svg>
+      <span>Hasil tes merupakan bahan pertimbangan. Konsultasikan hasilnya dengan Guru BK di sekolah.</span>
+    </footer>
+  </main>
+
+  <script src="./config.js"></script>
+  <script>
+    const cfg = window.ABM_CONFIG || {};
+    const API_URL = String(cfg.GAS_API_URL || '').trim();
+    if (cfg.SCHOOL_NAME) document.getElementById('schoolName').textContent = cfg.SCHOOL_NAME;
+    if (cfg.PROGRAM_NAME) document.getElementById('programName').textContent = cfg.PROGRAM_NAME;
+
+    const searchView = document.getElementById('searchView');
+    const resultView = document.getElementById('resultView');
+    const form = document.getElementById('nisnForm');
+    const input = document.getElementById('nisnInput');
+    const digitCounter = document.getElementById('digitCounter');
+    const progressFill = document.getElementById('progressFill');
+    const readyIcon = document.getElementById('readyIcon');
+
+    const searchBtn = document.getElementById('searchBtn');
+    const searchBtnText = document.getElementById('searchBtnText');
+    const searchErrorBox = document.getElementById('searchErrorBox');
+    const searchErrorText = document.getElementById('searchErrorText');
+
+    const downloadBtn = document.getElementById('downloadBtn');
+    const downloadBtnText = document.getElementById('downloadBtnText');
+    const downloadStatus = document.getElementById('downloadStatus');
+    const downloadErrorBox = document.getElementById('downloadErrorBox');
+    const downloadErrorText = document.getElementById('downloadErrorText');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let activeNisn = '';
+    let activeBlobUrl = null;
+    let activeFileName = '';
+
+    function isApiConfigured() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(API_URL);
+    }
+
+    async function callApiGet(params) {
+      if (!isApiConfigured()) {
+        throw new Error('URL API Google Apps Script belum diisi di file config.js.');
+      }
+      const query = new URLSearchParams(params).toString();
+      const res = await fetch(API_URL + '?' + query, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respons server tidak valid. Pastikan akses Web App Apps Script diatur ke "Anyone" (Siapa saja).');
+      }
+    }
+
+    function updateDigitProgress(len) {
+      const complete = len === 10;
+      digitCounter.textContent = len + '/10';
+      digitCounter.classList.toggle('is-complete', complete);
+      progressFill.style.width = Math.min(100, len * 10) + '%';
+      progressFill.classList.toggle('is-complete', complete);
+      readyIcon.classList.toggle('is-visible', complete);
+    }
+
+    function clearActiveDownload() {
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+      activeFileName = '';
+      downloadBtn.classList.remove('is-downloaded', 'is-loading');
+      downloadBtnText.textContent = 'Unduh PDF';
+      downloadStatus.classList.remove('is-visible');
+      downloadErrorBox.classList.remove('is-visible');
+    }
+
+    function showSearchError(msg) {
+      searchErrorText.textContent = msg;
+      searchErrorBox.classList.remove('is-visible');
+      void searchErrorBox.offsetWidth;
+      searchErrorBox.classList.add('is-visible');
+    }
+
+    function showDownloadError(msg) {
+      downloadErrorText.textContent = msg;
+      downloadErrorBox.classList.remove('is-visible');
+      void downloadErrorBox.offsetWidth;
+      downloadErrorBox.classList.add('is-visible');
+    }
+
+    function scrollTopSmooth() {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    function showSearchView() {
+      resultView.classList.remove('is-active');
+      searchView.classList.remove('is-active');
+      void searchView.offsetWidth;
+      searchView.classList.add('is-active');
+      scrollTopSmooth();
+    }
+
+    function showResultView() {
+      searchView.classList.remove('is-active');
+      resultView.classList.remove('is-active');
+      void resultView.offsetWidth;
+      resultView.classList.add('is-active');
+      scrollTopSmooth();
+    }
+
+    function setSearchLoading(isLoading) {
+      searchBtn.disabled = isLoading;
+      input.disabled = isLoading;
+      searchBtn.classList.toggle('is-loading', isLoading);
+      searchBtnText.textContent = isLoading ? 'Mencari data...' : 'Cari Data NISN';
+    }
+
+    function setDownloadLoading(isLoading) {
+      downloadBtn.disabled = isLoading;
+      resetBtn.disabled = isLoading;
+      downloadBtn.classList.toggle('is-loading', isLoading);
+      downloadBtnText.textContent = isLoading
+        ? 'Menyiapkan PDF...'
+        : (activeBlobUrl ? 'Unduh Ulang PDF' : 'Unduh PDF');
+    }
+
+    function triggerDownload(url, fileName) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function base64ToPdfBlob(base64) {
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: 'application/pdf' });
+    }
+
+    input.addEventListener('input', function () {
+      const cleaned = this.value.replace(/\D/g, '').slice(0, 10);
+      if (this.value !== cleaned) this.value = cleaned;
+      updateDigitProgress(cleaned.length);
+      searchErrorBox.classList.remove('is-visible');
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      searchErrorBox.classList.remove('is-visible');
+
+      const nisn = input.value.replace(/\D/g, '');
+      if (!/^\d{10}$/.test(nisn)) {
+        showSearchError('NISN harus terdiri dari tepat 10 digit angka (termasuk angka 0 di depan jika ada).');
+        input.focus();
+        return;
+      }
+
+      input.blur();
+      activeNisn = '';
+      clearActiveDownload();
+      setSearchLoading(true);
+
+      try {
+        const res = await callApiGet({ action: 'find', nisn: nisn });
+        setSearchLoading(false);
+
+        if (!res || !res.ok) {
+          showSearchError((res && res.message) || 'Data siswa tidak ditemukan.');
+          return;
+        }
+
+        activeNisn = res.nisn;
+        document.getElementById('resName').textContent = res.studentName;
+        document.getElementById('resNisn').textContent = res.nisn;
+        document.getElementById('resClass').textContent = res.className || res.folderLabel;
+        document.getElementById('resFileMeta').textContent = res.fileName + ' (' + res.fileSizeKb + ' KB)';
+
+        showResultView();
+        downloadBtn.focus({ preventScroll: true });
+      } catch (err) {
+        setSearchLoading(false);
+        showSearchError(err.message || 'Koneksi ke server gagal. Silakan coba beberapa saat lagi.');
+      }
+    });
+
+    downloadBtn.addEventListener('click', async function () {
+      if (!activeNisn) return;
+      downloadErrorBox.classList.remove('is-visible');
+
+      if (activeBlobUrl && activeFileName) {
+        triggerDownload(activeBlobUrl, activeFileName);
+        downloadStatus.classList.remove('is-visible');
+        void downloadStatus.offsetWidth;
+        downloadStatus.classList.add('is-visible');
+        return;
+      }
+
+      setDownloadLoading(true);
+
+      try {
+        const res = await callApiGet({ action: 'download', nisn: activeNisn });
+        if (!res || !res.ok) {
+          setDownloadLoading(false);
+          showDownloadError((res && res.message) || 'Gagal mengunduh file PDF.');
+          return;
+        }
+
+        const pdfBlob = base64ToPdfBlob(res.base64);
+        activeBlobUrl = URL.createObjectURL(pdfBlob);
+        activeFileName = res.fileName;
+
+        setDownloadLoading(false);
+        downloadBtn.classList.add('is-downloaded');
+        downloadBtnText.textContent = 'Unduh Ulang PDF';
+        downloadStatus.classList.remove('is-visible');
+        void downloadStatus.offsetWidth;
+        downloadStatus.classList.add('is-visible');
+
+        triggerDownload(activeBlobUrl, activeFileName);
+      } catch (err) {
+        setDownloadLoading(false);
+        showDownloadError(err.message || 'Gagal menghubungi server untuk mengunduh PDF.');
+      }
+    });
+
+    resetBtn.addEventListener('click', function () {
+      activeNisn = '';
+      clearActiveDownload();
+      searchErrorBox.classList.remove('is-visible');
+      input.value = '';
+      updateDigitProgress(0);
+      showSearchView();
+      input.focus({ preventScroll: true });
+    });
+
+    window.addEventListener('beforeunload', clearActiveDownload);
+  </script>
+</body>
+</html>
